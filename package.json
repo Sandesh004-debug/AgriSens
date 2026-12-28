@@ -1,0 +1,43 @@
+{
+  "name": "agrisense",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "tsx backend/server.ts",
+    "build": "vite build --config frontend/vite.config.ts",
+    "start": "tsx backend/server.ts",
+    "preview": "vite preview --config frontend/vite.config.ts",
+    "test": "tsx frontend/src/tests/models.test.ts && tsx frontend/src/data/language.test.ts && tsx backend/services/price_alerts.test.ts && tsx backend/services/market_data.test.ts && npm run test:iot",
+    "test:iot": "tsx backend/services/iot.test.ts",
+    "market:import-wfp": "tsx backend/scripts/import_wfp_prices.ts",
+    "crop:prepare": "tsx backend/scripts/prepare_crop.ts",
+    "test:crop-data": "tsx ml/crop_recommendation/crop_data.test.ts",
+    "market:prepare": "tsx backend/scripts/prepare_market.ts",
+    "test:market-data": "tsx backend/services/market_integrity.test.ts",
+    "ml4:crop": "tsx ml/evaluation/crop.ts",
+    "ml4:market": "tsx ml/evaluation/market.ts",
+    "ml4:verify": "tsx ml/evaluation/verify.ts",
+    "ml4": "npm run test:crop-data && npm run test:market-data && npm run ml4:crop && npm run ml4:market && npm run ml4:verify",
+    "ml6": "npm run ml5:verify && npm run ml6:development && npm run ml6:crop && npm run ml6:market",
+    "ml6:development": "tsx ml/evaluation/ml6-development.ts",
+    "ml6:crop": "tsx ml/evaluation/ml6-crop.ts",
+    "ml6:market": "tsx ml/evaluation/ml6-market.ts",
+    "ml5:development": "tsx ml/evaluation/ml5-development.ts",
+    "ml5:crop": "tsx ml/evaluation/ml5-crop.ts",
+    "ml5:market": "tsx ml/evaluation/ml5-market.ts",
+    "ml5:verify": "tsx ml/evaluation/ml5-verify.ts",
+    "ml5": "npm run ml4:verify && npm run ml5:development && npm run ml5:crop && npm run ml5:market && npm run ml5:verify",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

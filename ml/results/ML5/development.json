@@ -1,0 +1,61 @@
+{
+  "crop": [
+    {
+      "strength": 0,
+      "logLoss": 1.76883,
+      "top1": 40.47,
+      "top5": 78.65
+    },
+    {
+      "strength": 0.25,
+      "logLoss": 1.75614,
+      "top1": 40.46,
+      "top5": 78.79
+    },
+    {
+      "strength": 0.5,
+      "logLoss": 1.74874,
+      "top1": 40.81,
+      "top5": 78.74
+    },
+    {
+      "strength": 0.75,
+      "logLoss": 1.74618,
+      "top1": 40.62,
+      "top5": 78.99
+    },
+    {
+      "strength": 1,
+      "logLoss": 1.74843,
+      "top1": 40.84,
+      "top5": 78.96
+    }
+  ],
+  "market": [
+    {
+      "halfLife": "last price",
+      "n": 1496,
+      "mape": 13.04
+    },
+    {
+      "halfLife": 12,
+      "n": 1496,
+      "mape": 12.84
+    },
+    {
+      "halfLife": 6,
+      "n": 1496,
+      "mape": 13.09
+    },
+    {
+      "halfLife": 3,
+      "n": 1496,
+      "mape": 14.09
+    },
+    {
+      "halfLife": 1,
+      "n": 1496,
+      "mape": 17.36
+    }
+  ]
+}

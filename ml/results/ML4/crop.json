@@ -1,0 +1,594 @@
+{
+  "version": "v4.1-Nepal-Random-Forest-GaussianNB-Ensemble-ML4",
+  "sha256": "b11bd8cfe3b4993f204cc38d7ed3e906fe0058d8db1ee1c30ebd86c1f8511111",
+  "splitHash": "ff3e16b995342c2760f61a9b45df1302f8df33c654d8e2a25e4e0eff783c1165",
+  "full": {
+    "labels": 102,
+    "train": 8174,
+    "test": 2026,
+    "byRegion": {
+      "Hills": {
+        "n": 1171,
+        "correct": 385,
+        "top1": 32.88,
+        "top3": 58.5,
+        "top5": 71.22,
+        "macroF1": 37.42
+      },
+      "Mountains": {
+        "n": 79,
+        "correct": 55,
+        "top1": 69.62,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 77.72
+      },
+      "Terai": {
+        "n": 776,
+        "correct": 354,
+        "top1": 45.62,
+        "top3": 73.32,
+        "top5": 83.76,
+        "macroF1": 47.01
+      }
+    },
+    "holdout": {
+      "regionOnly": {
+        "n": 2026,
+        "correct": 60,
+        "top1": 2.96,
+        "top3": 8.39,
+        "top5": 13.13,
+        "macroF1": 0.48
+      },
+      "gaussian": {
+        "n": 2026,
+        "correct": 796,
+        "top1": 39.29,
+        "top3": 65.45,
+        "top5": 77.25,
+        "macroF1": 38.03
+      },
+      "forest": {
+        "n": 2026,
+        "correct": 754,
+        "top1": 37.22,
+        "top3": 62.19,
+        "top5": 73.64,
+        "macroF1": 36.45
+      },
+      "ensemble": {
+        "n": 2026,
+        "correct": 794,
+        "top1": 39.19,
+        "top3": 65.79,
+        "top5": 77.15,
+        "macroF1": 38.19
+      }
+    },
+    "fiveFold": {
+      "regionOnly": {
+        "n": 10200,
+        "correct": 300,
+        "top1": 2.94,
+        "top3": 8.34,
+        "top5": 13.09,
+        "macroF1": 0.47
+      },
+      "gaussian": {
+        "n": 10200,
+        "correct": 4168,
+        "top1": 40.86,
+        "top3": 67.17,
+        "top5": 78.6,
+        "macroF1": 39.59
+      },
+      "forest": {
+        "n": 10200,
+        "correct": 3821,
+        "top1": 37.46,
+        "top3": 62.99,
+        "top5": 74.25,
+        "macroF1": 36.52
+      },
+      "ensemble": {
+        "n": 10200,
+        "correct": 4108,
+        "top1": 40.27,
+        "top3": 66.32,
+        "top5": 78,
+        "macroF1": 39
+      }
+    },
+    "foldScores": [
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 60,
+          "top1": 2.94,
+          "top3": 8.33,
+          "top5": 13.04,
+          "macroF1": 0.48
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 849,
+          "top1": 41.62,
+          "top3": 67.4,
+          "top5": 79.41,
+          "macroF1": 40.34
+        },
+        "forest": {
+          "n": 2040,
+          "correct": 800,
+          "top1": 39.22,
+          "top3": 64.36,
+          "top5": 75.05,
+          "macroF1": 38.2
+        },
+        "ensemble": {
+          "n": 2040,
+          "correct": 838,
+          "top1": 41.08,
+          "top3": 67.55,
+          "top5": 78.04,
+          "macroF1": 39.93
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 60,
+          "top1": 2.94,
+          "top3": 8.33,
+          "top5": 13.04,
+          "macroF1": 0.48
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 809,
+          "top1": 39.66,
+          "top3": 67.11,
+          "top5": 77.75,
+          "macroF1": 38.41
+        },
+        "forest": {
+          "n": 2040,
+          "correct": 751,
+          "top1": 36.81,
+          "top3": 62.4,
+          "top5": 74.56,
+          "macroF1": 36.02
+        },
+        "ensemble": {
+          "n": 2040,
+          "correct": 812,
+          "top1": 39.8,
+          "top3": 66.18,
+          "top5": 78.43,
+          "macroF1": 38.71
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 60,
+          "top1": 2.94,
+          "top3": 8.33,
+          "top5": 13.04,
+          "macroF1": 0.47
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 844,
+          "top1": 41.37,
+          "top3": 67.84,
+          "top5": 79.41,
+          "macroF1": 39.82
+        },
+        "forest": {
+          "n": 2040,
+          "correct": 726,
+          "top1": 35.59,
+          "top3": 62.94,
+          "top5": 74.61,
+          "macroF1": 34.47
+        },
+        "ensemble": {
+          "n": 2040,
+          "correct": 808,
+          "top1": 39.61,
+          "top3": 66.42,
+          "top5": 78.19,
+          "macroF1": 37.86
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 60,
+          "top1": 2.94,
+          "top3": 8.33,
+          "top5": 13.14,
+          "macroF1": 0.46
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 826,
+          "top1": 40.49,
+          "top3": 66.32,
+          "top5": 78.28,
+          "macroF1": 39.05
+        },
+        "forest": {
+          "n": 2040,
+          "correct": 774,
+          "top1": 37.94,
+          "top3": 62.3,
+          "top5": 73.68,
+          "macroF1": 36.77
+        },
+        "ensemble": {
+          "n": 2040,
+          "correct": 830,
+          "top1": 40.69,
+          "top3": 65.59,
+          "top5": 78.04,
+          "macroF1": 39.3
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 60,
+          "top1": 2.94,
+          "top3": 8.38,
+          "top5": 13.19,
+          "macroF1": 0.46
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 840,
+          "top1": 41.18,
+          "top3": 67.16,
+          "top5": 78.14,
+          "macroF1": 39.96
+        },
+        "forest": {
+          "n": 2040,
+          "correct": 770,
+          "top1": 37.75,
+          "top3": 62.94,
+          "top5": 73.33,
+          "macroF1": 36.79
+        },
+        "ensemble": {
+          "n": 2040,
+          "correct": 820,
+          "top1": 40.2,
+          "top3": 65.88,
+          "top5": 77.3,
+          "macroF1": 38.77
+        }
+      }
+    ]
+  },
+  "grouped": {
+    "labels": 74,
+    "train": 8174,
+    "test": 2026,
+    "byRegion": {
+      "Hills": {
+        "n": 1171,
+        "correct": 514,
+        "top1": 43.89,
+        "top3": 70.96,
+        "top5": 83.43,
+        "macroF1": 47.92
+      },
+      "Mountains": {
+        "n": 79,
+        "correct": 75,
+        "top1": 94.94,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 90.08
+      },
+      "Terai": {
+        "n": 776,
+        "correct": 446,
+        "top1": 57.47,
+        "top3": 80.41,
+        "top5": 90.46,
+        "macroF1": 56.49
+      }
+    },
+    "holdout": {
+      "regionOnly": {
+        "n": 2026,
+        "correct": 140,
+        "top1": 6.91,
+        "top3": 17.67,
+        "top5": 28.28,
+        "macroF1": 1.17
+      },
+      "gaussian": {
+        "n": 2026,
+        "correct": 1035,
+        "top1": 51.09,
+        "top3": 75.72,
+        "top5": 86.77,
+        "macroF1": 50.86
+      }
+    },
+    "fiveFold": {
+      "regionOnly": {
+        "n": 10200,
+        "correct": 700,
+        "top1": 6.86,
+        "top3": 17.58,
+        "top5": 28.14,
+        "macroF1": 1.15
+      },
+      "gaussian": {
+        "n": 10200,
+        "correct": 5181,
+        "top1": 50.79,
+        "top3": 76.96,
+        "top5": 86.92,
+        "macroF1": 50.49
+      }
+    },
+    "foldScores": [
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 140,
+          "top1": 6.86,
+          "top3": 17.55,
+          "top5": 28.09,
+          "macroF1": 1.17
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 1044,
+          "top1": 51.18,
+          "top3": 76.91,
+          "top5": 87.7,
+          "macroF1": 50.75
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 140,
+          "top1": 6.86,
+          "top3": 17.55,
+          "top5": 28.09,
+          "macroF1": 1.17
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 1041,
+          "top1": 51.03,
+          "top3": 76.76,
+          "top5": 86.81,
+          "macroF1": 50.81
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 140,
+          "top1": 6.86,
+          "top3": 17.55,
+          "top5": 28.09,
+          "macroF1": 1.16
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 992,
+          "top1": 48.63,
+          "top3": 77.01,
+          "top5": 86.37,
+          "macroF1": 48.55
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 140,
+          "top1": 6.86,
+          "top3": 17.6,
+          "top5": 28.19,
+          "macroF1": 1.14
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 1063,
+          "top1": 52.11,
+          "top3": 77.3,
+          "top5": 87.35,
+          "macroF1": 51.1
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 2040,
+          "correct": 140,
+          "top1": 6.86,
+          "top3": 17.65,
+          "top5": 28.24,
+          "macroF1": 1.13
+        },
+        "gaussian": {
+          "n": 2040,
+          "correct": 1041,
+          "top1": 51.03,
+          "top3": 76.81,
+          "top5": 86.37,
+          "macroF1": 50.78
+        }
+      }
+    ]
+  },
+  "core30": {
+    "labels": 30,
+    "train": 3050,
+    "test": 750,
+    "byRegion": {
+      "Hills": {
+        "n": 342,
+        "correct": 309,
+        "top1": 90.35,
+        "top3": 99.42,
+        "top5": 100,
+        "macroF1": 93.23
+      },
+      "Mountains": {
+        "n": 76,
+        "correct": 75,
+        "top1": 98.68,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 97.78
+      },
+      "Terai": {
+        "n": 332,
+        "correct": 308,
+        "top1": 92.77,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 90.46
+      }
+    },
+    "holdout": {
+      "regionOnly": {
+        "n": 750,
+        "correct": 140,
+        "top1": 18.67,
+        "top3": 39.73,
+        "top5": 52.4,
+        "macroF1": 4.01
+      },
+      "gaussian": {
+        "n": 750,
+        "correct": 692,
+        "top1": 92.27,
+        "top3": 99.73,
+        "top5": 100,
+        "macroF1": 93.06
+      }
+    },
+    "fiveFold": {
+      "regionOnly": {
+        "n": 3800,
+        "correct": 700,
+        "top1": 18.42,
+        "top3": 39.29,
+        "top5": 51.84,
+        "macroF1": 3.96
+      },
+      "gaussian": {
+        "n": 3800,
+        "correct": 3492,
+        "top1": 91.89,
+        "top3": 99.82,
+        "top5": 100,
+        "macroF1": 92.23
+      }
+    },
+    "foldScores": [
+      {
+        "regionOnly": {
+          "n": 760,
+          "correct": 140,
+          "top1": 18.42,
+          "top3": 39.21,
+          "top5": 51.71,
+          "macroF1": 3.99
+        },
+        "gaussian": {
+          "n": 760,
+          "correct": 698,
+          "top1": 91.84,
+          "top3": 99.61,
+          "top5": 100,
+          "macroF1": 92.11
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 760,
+          "correct": 140,
+          "top1": 18.42,
+          "top3": 39.21,
+          "top5": 51.71,
+          "macroF1": 3.99
+        },
+        "gaussian": {
+          "n": 760,
+          "correct": 696,
+          "top1": 91.58,
+          "top3": 99.74,
+          "top5": 100,
+          "macroF1": 92.27
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 760,
+          "correct": 140,
+          "top1": 18.42,
+          "top3": 39.21,
+          "top5": 51.71,
+          "macroF1": 3.97
+        },
+        "gaussian": {
+          "n": 760,
+          "correct": 699,
+          "top1": 91.97,
+          "top3": 99.74,
+          "top5": 100,
+          "macroF1": 92.34
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 760,
+          "correct": 140,
+          "top1": 18.42,
+          "top3": 39.34,
+          "top5": 51.97,
+          "macroF1": 3.94
+        },
+        "gaussian": {
+          "n": 760,
+          "correct": 706,
+          "top1": 92.89,
+          "top3": 100,
+          "top5": 100,
+          "macroF1": 93.09
+        }
+      },
+      {
+        "regionOnly": {
+          "n": 760,
+          "correct": 140,
+          "top1": 18.42,
+          "top3": 39.47,
+          "top5": 52.11,
+          "macroF1": 3.92
+        },
+        "gaussian": {
+          "n": 760,
+          "correct": 693,
+          "top1": 91.18,
+          "top3": 100,
+          "top5": 100,
+          "macroF1": 91.18
+        }
+      }
+    ]
+  }
+}

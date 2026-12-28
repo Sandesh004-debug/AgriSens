@@ -1,0 +1,218 @@
+{
+  "asOf": "2026-12-28T08:33:09.412Z",
+  "weeklyHash": "d25c0c25c75b0089be8baa842f5b1ae3f4c346300e83fd0fffaf55cb95f31730",
+  "planHash": "7be885c2322043bef9be6d187fc3417dad07b377fe13cb3d7dfdd8ef4fd21f32",
+  "primary": {
+    "n": 96,
+    "points": 384,
+    "ml5": {
+      "mape": 24.93,
+      "horizon": [
+        10.05,
+        16.8,
+        38.51,
+        34.37
+      ],
+      "underTen": 43
+    },
+    "ml4": {
+      "mape": 25.59,
+      "horizon": [
+        10.09,
+        17.29,
+        38.79,
+        36.17
+      ],
+      "underTen": 42
+    },
+    "last": {
+      "mape": 24.62,
+      "horizon": [
+        9.27,
+        16.26,
+        39.24,
+        33.69
+      ],
+      "underTen": 42
+    },
+    "wins": 33,
+    "losses": 23,
+    "counts": {
+      "Last-Observed-Price Baseline": 60,
+      "Weighted median reversion": 28,
+      "Hybrid ARIMA-LSTM": 4,
+      "52-Week Seasonal Naive Baseline": 3,
+      "Damped Holt ETS": 1
+    },
+    "errorsByUnit": {
+      "KG": {
+        "mae": 14.45,
+        "rmse": 29.96
+      },
+      "Dozen": {
+        "mae": 6.38,
+        "rmse": 8.01
+      },
+      "Piece": {
+        "mae": 21.76,
+        "rmse": 26
+      }
+    }
+  },
+  "all": {
+    "n": 245,
+    "points": 980,
+    "ml5": {
+      "mape": 19.01,
+      "horizon": [
+        8.86,
+        15.23,
+        25.43,
+        26.52
+      ],
+      "underTen": 112
+    },
+    "ml4": {
+      "mape": 19.79,
+      "horizon": [
+        9.2,
+        15.98,
+        26.07,
+        27.94
+      ],
+      "underTen": 105
+    },
+    "last": {
+      "mape": 18.39,
+      "horizon": [
+        8.41,
+        14.73,
+        25.11,
+        25.31
+      ],
+      "underTen": 113
+    },
+    "wins": 94,
+    "losses": 65,
+    "counts": {
+      "Last-Observed-Price Baseline": 126,
+      "Weighted median reversion": 104,
+      "Damped Holt ETS": 2,
+      "Hybrid ARIMA-LSTM": 10,
+      "52-Week Seasonal Naive Baseline": 3
+    },
+    "errorsByUnit": {
+      "KG": {
+        "mae": 12.4,
+        "rmse": 23.84
+      },
+      "Dozen": {
+        "mae": 6.38,
+        "rmse": 8.01
+      },
+      "Piece": {
+        "mae": 11.17,
+        "rmse": 18.39
+      }
+    }
+  },
+  "afterDevelopment": {
+    "n": 239,
+    "points": 956,
+    "ml5": {
+      "mape": 19.09,
+      "horizon": [
+        8.78,
+        15.24,
+        25.67,
+        26.65
+      ],
+      "underTen": 109
+    },
+    "ml4": {
+      "mape": 19.85,
+      "horizon": [
+        9.1,
+        15.98,
+        26.32,
+        28.01
+      ],
+      "underTen": 102
+    },
+    "last": {
+      "mape": 18.45,
+      "horizon": [
+        8.32,
+        14.73,
+        25.37,
+        25.39
+      ],
+      "underTen": 110
+    },
+    "wins": 92,
+    "losses": 63,
+    "counts": {
+      "Last-Observed-Price Baseline": 122,
+      "Weighted median reversion": 102,
+      "Damped Holt ETS": 2,
+      "Hybrid ARIMA-LSTM": 10,
+      "52-Week Seasonal Naive Baseline": 3
+    },
+    "errorsByUnit": {
+      "KG": {
+        "mae": 12.34,
+        "rmse": 23.79
+      },
+      "Dozen": {
+        "mae": 6.38,
+        "rmse": 8.01
+      },
+      "Piece": {
+        "mae": 11.17,
+        "rmse": 18.39
+      }
+    }
+  },
+  "focus": [
+    {
+      "product": "Potato Red",
+      "through": "2021-04-18",
+      "selected": "Last-Observed-Price Baseline",
+      "ml4": 12.98,
+      "ml5": 13.2,
+      "last": 13.2
+    },
+    {
+      "product": "Tomato Big(Nepali)",
+      "through": "2017-07-09",
+      "selected": "Weighted median reversion",
+      "ml4": 10.39,
+      "ml5": 9.95,
+      "last": 11.52
+    },
+    {
+      "product": "Rice",
+      "through": "2020-08-16",
+      "selected": "Last-Observed-Price Baseline",
+      "ml4": 2.71,
+      "ml5": 1.47,
+      "last": 1.47
+    },
+    {
+      "product": "Maize",
+      "through": "2020-08-16",
+      "selected": "Last-Observed-Price Baseline",
+      "ml4": 1.1,
+      "ml5": 1.1,
+      "last": 1.1
+    },
+    {
+      "product": "Wheat",
+      "through": "2020-08-16",
+      "selected": "Hybrid ARIMA-LSTM",
+      "ml4": 9.05,
+      "ml5": 9.05,
+      "last": 9.05
+    }
+  ]
+}

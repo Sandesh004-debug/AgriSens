@@ -1,0 +1,4 @@
+Adafruit GFX Library
+Adafruit SSD1306
+Adafruit BusIO
+DHT sensor library for ESPx

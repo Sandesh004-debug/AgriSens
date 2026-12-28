@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriSense Nepal — Project Poster</title>
+<style>
+  @page { size: 24in 60in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #e8efeb;
+    color: #1b3026;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .poster {
+    width: 24in;
+    height: 60in;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #f4f7f4;
+    box-shadow: 0 16px 60px rgba(19, 55, 39, .18);
+  }
+  .header {
+    height: 6.8in;
+    padding: .65in .72in;
+    display: grid;
+    grid-template-columns: 4.7in 1fr;
+    align-items: center;
+    gap: .4in;
+    position: relative;
+    overflow: hidden;
+    color: white;
+    background: linear-gradient(118deg, #103c2c 0%, #176343 70%, #25805a 100%);
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    right: -1.3in;
+    bottom: -2.1in;
+    width: 8in;
+    height: 6in;
+    border: .65in solid rgba(207, 231, 215, .1);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+  }
+  .logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .18in;
+    z-index: 1;
+  }
+  .logos img {
+    display: block;
+    background: #fff;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+  .logos .lbef { width: 3.1in; height: 1.5in; padding: .08in; }
+  .logos .apu { width: 1.4in; height: 1.5in; padding: .06in; }
+  .titlebox { position: relative; z-index: 1; text-align: center; }
+  .eyebrow {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    color: #d8ecdf;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+  h1 {
+    margin: 24px 0 12px;
+    font-size: 72px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .subtitle {
+    max-width: 12.8in;
+    margin: 0 auto 22px;
+    color: #e1eee5;
+    font-size: 34px;
+    line-height: 1.3;
+  }
+  .meta {
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.5;
+  }
+  .content {
+    height: calc(60in - 6.8in);
+    padding: .55in .72in .6in;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .28in;
+  }
+  .row {
+    display: grid;
+    gap: .3in;
+  }
+  .two { grid-template-columns: 1fr 1fr; }
+  .card {
+    min-width: 0;
+    padding: .42in .45in;
+    border: 2px solid #dce7df;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(22, 74, 49, .07);
+  }
+  .intro-aim, .problem-objectives { min-height: 4.75in; }
+  .features-tech { min-height: 4.9in; }
+  .workflow { min-height: 5.2in; }
+  .pipeline { min-height: 4.9in; }
+  .screens { min-height: 7.1in; }
+  .conclusion-sdg { min-height: 4.75in; }
+  .references { min-height: 2in; }
+  h2 {
+    margin: 0 0 22px;
+    color: #15583d;
+    font-size: 43px;
+    line-height: 1.12;
+  }
+  h3 {
+    margin: 0 0 16px;
+    color: #174c37;
+    font-size: 33px;
+    line-height: 1.2;
+  }
+  p, li {
+    font-size: 29px;
+    line-height: 1.45;
+  }
+  p { margin: 0; }
+  ul { margin: 0; padding-left: 32px; }
+  li + li { margin-top: 11px; }
+  .intro-aim .card, .problem-objectives .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .accent { color: #238052; font-weight: 700; }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .feature {
+    min-height: 1.05in;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    border-left: 8px solid #43a365;
+    border-radius: 12px;
+    background: #edf6f1;
+    color: #174c37;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .technology-list { list-style: none; padding: 0; }
+  .technology-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid #e5ede7;
+  }
+  .technology-list li:last-child { border-bottom: 0; }
+  .workflow {
+    padding: .48in .55in;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .node {
+    min-height: 1.8in;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border: 3px solid #d5e5db;
+    border-radius: 20px;
+    background: #eff7f2;
+    color: #15583d;
+    font-size: 27px;
+    line-height: 1.3;
+  }
+  .node b { margin-bottom: 8px; font-size: 30px; }
+  .node.primary { border-color: #176343; background: #176343; color: #fff; }
+  .arrow { color: #54a775; font-size: 48px; font-weight: 700; }
+  .flow-note {
+    margin-top: 20px;
+    color: #587064;
+    font-size: 24px;
+    text-align: center;
+  }
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .pipeline-item {
+    padding: 22px 26px;
+    border-radius: 14px;
+    background: #edf6f1;
+    font-size: 26px;
+    line-height: 1.4;
+  }
+  .pipeline-item b {
+    display: block;
+    margin-bottom: 6px;
+    color: #1d6547;
+    font-size: 28px;
+  }
+  .screens h2 { margin-bottom: 24px; }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .shot { min-width: 0; }
+  .shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.08;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid #d7e2da;
+    border-radius: 14px;
+    background: #f5f7f5;
+  }
+  .screenlabel {
+    margin-top: 13px;
+    color: #355d49;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .conclusion-sdg { align-items: stretch; }
+  .conclusion-sdg .card { display: flex; flex-direction: column; justify-content: center; }
+  .sdg-content { display: flex; align-items: center; gap: 28px; }
+  .sdg-badge {
+    width: 1.6in;
+    height: 1.9in;
+    flex: 0 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #dda63a;
+    color: #fff;
+    text-align: center;
+  }
+  .sdg-badge strong { font-size: 42px; line-height: 1; }
+  .sdg-badge span { margin-top: 6px; font-size: 17px; font-weight: 800; line-height: 1.1; }
+  .sdg-badge svg { width: 48px; height: 38px; margin-top: 6px; }
+  .references h2 { margin-bottom: 14px; font-size: 35px; }
+  .reference-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 34px;
+  }
+  .reference-list p { font-size: 20px; line-height: 1.35; }
+  .footer {
+    min-height: .85in;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #103c2c;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-align: center;
+  }
+  @media print {
+    body { background: #fff; }
+    .poster { margin: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 24in) {
+    .poster { zoom: calc(100vw / 24in); }
+  }
+  @media print {
+    .poster { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="header">
+    <div class="logos" aria-label="Project institutions">
+      <img class="lbef" src="../poster_assets/lbef_logo.png" alt="Lord Buddha Education Foundation logo">
+      <img class="apu" src="../poster_assets/apu_logo.webp" alt="Asia Pacific University logo">
+    </div>
+    <div class="titlebox">
+      <div class="eyebrow">FINAL YEAR PROJECT · 2026</div>
+      <h1>AgriSense Nepal</h1>
+      <div class="subtitle">AI-Powered Smart Farming Assistant for Crop Planning and Market Insights</div>
+      <div class="meta">
+        <b>Sandesh Timalsina</b> · NP069864<br>
+        BSc (Hons.) Information Technology · Cloud Engineering<br>
+        <b>Supervisor:</b> Mr. Robin Tuladhar
+        &nbsp; <b>Second Marker:</b> Mr. Rupesh Arunsingh Shikurwar
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="row two intro-aim">
+      <section class="card">
+        <h2>Introduction</h2>
+        <p>AgriSense is a Nepal-focused agricultural decision-support platform. It brings <span class="accent">crop recommendations, local weather, market insight and farm information</span> together in one accessible web application.</p>
+      </section>
+      <section class="card">
+        <h2>Project Aim</h2>
+        <p>To help farmers make more informed crop-planning decisions by turning soil, location and climate information into practical guidance, supported by weather and market context.</p>
+      </section>
+    </div>
+
+    <div class="row two problem-objectives">
+      <section class="card">
+        <h2>Problem Statement</h2>
+        <ul>
+          <li>Crop-planning information is spread across different sources.</li>
+          <li>Farmers need guidance that reflects local soil and climate.</li>
+          <li>Market history and forecasts need clear context.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Project Objectives</h2>
+        <ul>
+          <li>Recommend suitable crops from soil and regional conditions.</li>
+          <li>Bring weather and market insights into crop planning.</li>
+          <li>Present useful farm information in a clear, bilingual interface.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="row two features-tech">
+      <section class="card">
+        <h2>Key Features</h2>
+        <div class="feature-grid">
+          <div class="feature">AI Crop Recommendations</div>
+          <div class="feature">Market Trends &amp; Forecasts</div>
+          <div class="feature">Location-Based Weather</div>
+          <div class="feature">Digital Farm Workspace</div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Technology</h2>
+        <ul class="technology-list">
+          <li><b>Frontend</b> · React, TypeScript and Vite</li>
+          <li><b>Backend</b> · Node.js and Express</li>
+          <li><b>Crop model</b> · Random Forest</li>
+          <li><b>Market forecasts</b> · ARIMA–LSTM</li>
+          <li><b>Weather</b> · Open-Meteo API</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card workflow">
+      <h2>How AgriSense Works</h2>
+      <div class="flow">
+        <div class="node primary"><b>Farmer inputs</b>Soil · location · crop needs</div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><b>Crop intelligence</b>Regional crop ranking</div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node"><b>Context</b>Weather · market trends</div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node primary"><b>Useful guidance</b>Clear insights for planning</div>
+      </div>
+      <div class="flow-note">Decision-support information is designed to inform planning, not guarantee farming outcomes.</div>
+    </section>
+
+    <section class="card pipeline">
+      <h2>From Data to Decisions</h2>
+      <div class="pipeline-grid">
+        <div class="pipeline-item"><b>Crop recommendation</b>Soil nutrients, pH, rainfall, temperature, humidity and region are used to rank suitable crop options.</div>
+        <div class="pipeline-item"><b>Market intelligence</b>Historical commodity prices provide context for trends and short-term forecasts.</div>
+        <div class="pipeline-item"><b>Weather context</b>Location-based forecasts help farmers consider upcoming conditions.</div>
+        <div class="pipeline-item"><b>Farmer workspace</b>Farm details and recommendations are brought together in one interface.</div>
+      </div>
+    </section>
+
+    <section class="card screens">
+      <h2>System Images</h2>
+      <div class="shots">
+        <div class="shot">
+          <img src="../poster_assets/screen_home.png" alt="AgriSense Nepal smart farming home page">
+          <div class="screenlabel">Smart Farming Home</div>
+        </div>
+        <div class="shot">
+          <img src="../poster_assets/screen_dashboard.png" alt="AgriSense farmer dashboard">
+          <div class="screenlabel">Farmer Dashboard</div>
+        </div>
+        <div class="shot">
+          <img src="../poster_assets/screen_crop_recommendation.png" alt="AgriSense crop recommendation screen">
+          <div class="screenlabel">Crop Recommendations</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="row two conclusion-sdg">
+      <section class="card">
+        <h2>Conclusion</h2>
+        <p>AgriSense brings crop planning, weather information, market insights and farm management into a single digital experience for Nepalese farmers. It demonstrates how accessible decision-support tools can help connect agricultural data with everyday planning.</p>
+      </section>
+      <section class="card">
+        <h2>UN Sustainable Development Goal</h2>
+        <div class="sdg-content">
+          <div class="sdg-badge" role="img" aria-label="Sustainable Development Goal 2: Zero Hunger">
+            <strong>2</strong>
+            <span>ZERO<br>HUNGER</span>
+            <svg viewBox="0 0 48 38" aria-hidden="true">
+              <path d="M14 3v8M23 1v10M32 3v8M8 17h32l-4 12H12zM11 33h26" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>AgriSense supports <b>SDG 2: Zero Hunger</b> by promoting more informed and sustainable agricultural planning.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card references">
+      <h2>Selected References</h2>
+      <div class="reference-list">
+        <p>Food and Agriculture Organization. (2024). <i>Digital agriculture and innovation.</i></p>
+        <p>Open-Meteo. (2026). <i>Weather Forecast API.</i> https://open-meteo.com</p>
+        <p>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830.</p>
+        <p>Timalsina, S. (2026). <i>AgriSense: AI-powered smart farming assistant.</i> Project report, LBEF College.</p>
+      </div>
+    </section>
+
+    <footer class="footer">Prepared for the Final Year Project Exhibition 2026 · LBEF College · Asia Pacific University</footer>
+  </main>
+</div>
+</body>
+</html>

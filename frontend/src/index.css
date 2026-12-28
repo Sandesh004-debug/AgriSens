@@ -1,0 +1,424 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-emerald-50: #f0fdf4;
+  --color-emerald-100: #dcfce7;
+  --color-emerald-200: #bbf7d0;
+  --color-emerald-300: #86efac;
+  --color-emerald-400: #4ade80;
+  --color-emerald-500: #22c55e;
+  --color-emerald-600: #16a34a;
+  --color-emerald-700: #15803d;
+  --color-emerald-800: #166534;
+  --color-emerald-900: #14532d;
+  --color-emerald-950: #052e16;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+  --color-gray-50: #fafaf9;
+  --color-gray-100: #f5f5f4;
+  --color-gray-200: #e7e5e4;
+  --color-gray-300: #d6d3d1;
+  --color-gray-400: #a8a29e;
+  --color-gray-500: #78716c;
+  --color-gray-600: #57534e;
+  --color-gray-700: #44403c;
+  --color-gray-800: #292524;
+  --color-gray-900: #1c1917;
+  --color-gray-950: #0c0a09;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-amber-50: #fbf7e9;
+  --color-amber-100: #f6edce;
+  --color-amber-200: #f0dfab;
+  --color-amber-300: #e8c96e;
+  --color-amber-400: #e8b94f;
+  --color-amber-500: #d9a83d;
+  --color-amber-600: #bc8e2f;
+  --color-amber-700: #96702b;
+  --color-amber-800: #765a27;
+  --color-amber-900: #604a24;
+  --color-amber-950: #392b16;
+  --color-yellow-50: #fbf7e9;
+  --color-yellow-100: #f6edce;
+  --color-yellow-200: #f0dfab;
+  --color-yellow-300: #e8c96e;
+  --color-yellow-400: #e8b94f;
+  --color-yellow-500: #d9a83d;
+  --color-yellow-600: #bc8e2f;
+  --color-yellow-700: #96702b;
+  --color-yellow-800: #765a27;
+  --color-yellow-900: #604a24;
+  --color-yellow-950: #392b16;
+  --color-orange-50: #fbf7e9;
+  --color-orange-100: #f6edce;
+  --color-orange-200: #f0dfab;
+  --color-orange-300: #e8c96e;
+  --color-orange-400: #e8b94f;
+  --color-orange-500: #d9a83d;
+  --color-orange-600: #bc8e2f;
+  --color-orange-700: #96702b;
+  --color-orange-800: #765a27;
+  --color-orange-900: #604a24;
+  --color-orange-950: #392b16;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+  --agri-primary: #245c3a;
+  --agri-secondary: #65a765;
+  --agri-light: #e8f0e5;
+  --agri-background: #f7f8f6;
+  --agri-beige: #ede8d8;
+  --agri-accent: #e8b94f;
+  --agri-ink: #1c1917;
+  --agri-muted: #718075;
+  --agri-border: #dce5da;
+  --agri-surface: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f7f8f6;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #15803d;
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  background-color: #f7f8f6;
+  color: #1c1917;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--agri-ink);
+  background: #f7f8f6;
+}
+
+[lang="ne"] {
+  font-family: "Nirmala UI", "Noto Sans Devanagari", var(--font-sans);
+  line-height: 1.65;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-color: #d7e0d9;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--agri-secondary);
+  box-shadow: 0 0 0 3px rgb(101 167 101 / 14%);
+}
+
+input[type="range"] {
+  accent-color: var(--agri-primary);
+}
+
+::selection {
+  color: #fff;
+  background: var(--agri-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--agri-background);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--agri-background);
+  border-radius: 999px;
+  background: #b7c8b6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--agri-secondary);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --agri-background: #101810;
+  --agri-ink: #e7eee6;
+  --agri-muted: #a8b5a5;
+  --agri-border: #39463a;
+  --agri-surface: #182219;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #101810;
+  color: #e7eee6;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) {
+  background-color: #101810 !important;
+  color: #e7eee6;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-[#F7F8F6]"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-white"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-white/95"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-white/90"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-stone-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-stone-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-gray-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-gray-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-slate-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-slate-100"] {
+  background-color: #182219 !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-stone-200"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-slate-200"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-gray-200"] {
+  background-color: #2a352a !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-emerald-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-emerald-50/40"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-emerald-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-green-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-green-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-teal-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-teal-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-sky-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-sky-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-blue-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-blue-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-indigo-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-indigo-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-purple-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-purple-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-violet-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-violet-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-amber-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-amber-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-yellow-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-yellow-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-orange-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-orange-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-rose-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-rose-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-red-50"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="bg-red-100"] {
+  background-color: #202b20 !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-stone-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-stone-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-slate-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-slate-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-gray-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-gray-800"] {
+  color: #edf3eb !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-stone-700"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-stone-600"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-stone-500"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-slate-700"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-slate-600"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-slate-500"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-gray-700"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-gray-600"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-gray-500"] {
+  color: #c7d3c5 !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-emerald-950"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-emerald-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-emerald-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-emerald-700"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-green-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-green-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-teal-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-teal-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-sky-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-sky-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-blue-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-blue-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-indigo-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-purple-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-violet-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-amber-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-amber-800"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-orange-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-rose-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-red-900"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="text-red-800"] {
+  color: #a7f3d0 !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-stone-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-stone-200"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-stone-300"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-slate-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-slate-200"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-slate-300"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-gray-100"],
+html[data-theme="dark"] :is(.app-shell, .theme-dark) [class~="border-gray-200"] {
+  border-color: #39463a !important;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] :is(.app-shell, .theme-dark) select,
+html[data-theme="dark"] :is(.app-shell, .theme-dark) textarea {
+  background-color: #121a13;
+  border-color: #4a5b4b;
+  color: #e7eee6;
+}
+
+html[data-theme="dark"] :is(.app-shell, .theme-dark) input::placeholder,
+html[data-theme="dark"] :is(.app-shell, .theme-dark) textarea::placeholder {
+  color: #a8b5a5;
+}
+
+.app-shell {
+  isolation: isolate;
+}
+
+.site-main {
+  min-height: calc(100vh - 9rem);
+}
+
+.surface-card {
+  border-color: var(--agri-border);
+  box-shadow: 0 2px 6px rgb(38 51 43 / 3%), 0 12px 30px rgb(38 51 43 / 2%);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: #bdcfba;
+  box-shadow: 0 10px 28px rgb(38 51 43 / 8%);
+  transform: translateY(-2px);
+}
+
+.hero-surface {
+  background:
+    radial-gradient(circle at 88% 12%, rgb(101 167 101 / 24%), transparent 20rem),
+    linear-gradient(125deg, #245c3a 0%, #326f45 52%, #4f8d59 100%);
+  box-shadow: 0 20px 50px rgb(36 92 58 / 16%);
+}
+
+.safe-area-bottom {
+  padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px));
+}
+
+.app-shell [class~="border-l-4"],
+.app-shell [class~="border-l-2"] {
+  border-left-width: 1px;
+}
+
+/* Theme legacy literal colors without changing component markup or content. */
+.app-shell [class*="bg-[#1b4332]"],
+.app-shell [class*="bg-[#123324]"],
+.app-shell [class*="bg-[#123b2c]"] {
+  background-color: var(--agri-primary) !important;
+}
+
+.app-shell [class*="text-[#1b4332]"] {
+  color: var(--agri-primary) !important;
+}
+
+.app-shell [class*="bg-[#FAF6EF]"] {
+  background-color: var(--agri-beige) !important;
+}
+
+.app-shell [class*="border-[#E7DECD]"] {
+  border-color: var(--agri-border) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

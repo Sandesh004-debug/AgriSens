@@ -1,0 +1,189 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AgriSense Nepal - Zero-NPR / AWS Free Plan Automated Market Data Collector.
+  Uses strictly Always Free services (DynamoDB Provisioned 2 RCU/2 WCU, Lambda 128 MB,
+  EventBridge Scheduler, CloudWatch 7-day logs + 2 alarms, SNS email-only, AWS Budgets $1 alert).
+  Contains NO NAT Gateway, NO EC2, NO RDS, NO SMS, and NO custom EventBridge buses.
+
+Parameters:
+  AlertEmail:
+    Type: String
+    Description: Email address to receive free SNS ingestion error/anomaly alerts and AWS Budget alerts.
+    AllowedPattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+  MarketApiUrl:
+    Type: String
+    Default: 'https://kalimatimarket.gov.np/api/daily-prices/en'
+    Description: Official Nepalese agricultural market API URL (Kalimati Board).
+  ScheduleExpression:
+    Type: String
+    Default: 'cron(0 2 * * ? *)'
+    Description: Daily collection schedule in UTC (02:00 UTC = 07:45 AM Nepal Standard Time).
+
+Resources:
+  # ------------------------------------------------------------------
+  # 1. Immutable Append-Only Storage (DynamoDB - Always Free: 25 GB, 25 RCU/25 WCU)
+  #    Provisioned 2 RCU / 2 WCU stays permanently inside Always Free tier.
+  # ------------------------------------------------------------------
+  MarketPricesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: agrisense-market-observations
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 2
+        WriteCapacityUnits: 2
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      Tags:
+        - Key: Project
+          Value: AgriSense
+        - Key: CostTier
+          Value: AlwaysFree
+
+  # ------------------------------------------------------------------
+  # 2. Email-Only Alert Topic (SNS - Always Free: 1,000 email deliveries/mo; NO SMS)
+  # ------------------------------------------------------------------
+  MarketAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: agrisense-market-alerts
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  # ------------------------------------------------------------------
+  # 3. CloudWatch Log Group with 7-day retention (Always Free: 5 GB logs/mo)
+  # ------------------------------------------------------------------
+  CollectorLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/agrisense-market-collector
+      RetentionInDays: 7
+
+  # ------------------------------------------------------------------
+  # 4. Scheduled Collector Lambda (Always Free: 1M requests/mo, 3.2M GB-sec)
+  #    ~30-60 invocations/mo at 128 MB uses < 0.01% of the Always Free quota.
+  # ------------------------------------------------------------------
+  MarketCollectorFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: CollectorLogGroup
+    Properties:
+      FunctionName: agrisense-market-collector
+      Runtime: nodejs22.x
+      Architectures:
+        - arm64
+      Handler: market-collector.handler
+      CodeUri: ./lambda/
+      MemorySize: 128
+      Timeout: 15
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref MarketPricesTable
+          MARKET_API_URL: !Ref MarketApiUrl
+          ALERT_TOPIC_ARN: !Ref MarketAlertsTopic
+          MARKET_LOCATION: 'Kalimati Wholesale Market, Kathmandu'
+          SOURCE_ID: 'kalimati-official-api'
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt MarketPricesTable.Arn
+            - Effect: Allow
+              Action:
+                - sns:Publish
+              Resource: !Ref MarketAlertsTopic
+      Events:
+        DailyKalimatiSchedule:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: !Ref ScheduleExpression
+            Description: 'Daily official Kalimati wholesale price ingestion (07:45 NPT)'
+            FlexibleTimeWindow:
+              Mode: FLEXIBLE
+              MaximumWindowInMinutes: 15
+
+  # ------------------------------------------------------------------
+  # 5. Monitoring Alarms (Always Free: up to 10 CloudWatch alarms)
+  # ------------------------------------------------------------------
+  CollectorErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: agrisense-market-collector-errors
+      AlarmDescription: Triggers when the scheduled Kalimati market collector Lambda errors.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref MarketCollectorFunction
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref MarketAlertsTopic
+
+  DynamoWriteThrottleAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: agrisense-market-ddb-throttles
+      AlarmDescription: Triggers if DynamoDB Free Tier write capacity is ever throttled.
+      Namespace: AWS/DynamoDB
+      MetricName: WriteThrottleEvents
+      Dimensions:
+        - Name: TableName
+          Value: !Ref MarketPricesTable
+      Statistic: Sum
+      Period: 3600
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref MarketAlertsTopic
+
+  # ------------------------------------------------------------------
+  # 6. Zero-Spend Guardrail Budget (First 2 AWS Budgets are free)
+  # ------------------------------------------------------------------
+  ZeroSpendBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: agrisense-zero-npr-guardrail
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 1
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 1
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
+
+Outputs:
+  TableName:
+    Description: Immutable DynamoDB table for market observations
+    Value: !Ref MarketPricesTable
+  CollectorFunctionName:
+    Description: Scheduled Lambda collector function name
+    Value: !Ref MarketCollectorFunction
+  AlertsTopicArn:
+    Description: SNS email-only alerts topic ARN
+    Value: !Ref MarketAlertsTopic

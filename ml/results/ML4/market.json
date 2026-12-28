@@ -1,0 +1,599 @@
+{
+  "source": {
+    "source": "Nepal_Market_Price_Prediction.csv",
+    "use": "Retrospective only. Origin, price channel and collection timestamps unverified.",
+    "inputColumns": [
+      "t",
+      "Date",
+      "Unit",
+      "Minimum",
+      "Maximum",
+      "Average"
+    ],
+    "products": 102,
+    "rows": 181176,
+    "weeks": 28017,
+    "gaps": 391
+  },
+  "asOf": "2026-12-28T08:33:09.412Z",
+  "live": {
+    "daily": 263,
+    "closedWeeks": 65,
+    "eligibleLiveSeries": 0
+  },
+  "weeklyHash": "d25c0c25c75b0089be8baa842f5b1ae3f4c346300e83fd0fffaf55cb95f31730",
+  "planHash": "7be885c2322043bef9be6d187fc3417dad07b377fe13cb3d7dfdd8ef4fd21f32",
+  "segments": 493,
+  "excluded": 248,
+  "eligible": 245,
+  "productsTested": 96,
+  "primary": [
+    {
+      "model": "Validation selection",
+      "points": 384,
+      "mape": 25.59,
+      "weekMAPE": [
+        10.09,
+        17.29,
+        38.79,
+        36.17
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 372,
+          "mape": 25.81,
+          "mae": 15.32,
+          "rmse": 31.11
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "Piece": {
+          "points": 8,
+          "mape": 24.28,
+          "mae": 22.08,
+          "rmse": 26.14
+        }
+      }
+    },
+    {
+      "model": "Hybrid ARIMA-LSTM",
+      "points": 384,
+      "mape": 25.92,
+      "weekMAPE": [
+        9.75,
+        17.04,
+        40.12,
+        36.76
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 372,
+          "mape": 26.16,
+          "mae": 14.46,
+          "rmse": 27.89
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 6.75,
+          "mae": 6.88,
+          "rmse": 8.48
+        },
+        "Piece": {
+          "points": 8,
+          "mape": 24.45,
+          "mae": 22.08,
+          "rmse": 26.48
+        }
+      }
+    },
+    {
+      "model": "Damped Holt ETS",
+      "points": 384,
+      "mape": 26.29,
+      "weekMAPE": [
+        9.94,
+        17.14,
+        41.35,
+        36.74
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 372,
+          "mape": 26.54,
+          "mae": 14.57,
+          "rmse": 27.74
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.34,
+          "mae": 7.56,
+          "rmse": 8.69
+        },
+        "Piece": {
+          "points": 8,
+          "mape": 24.31,
+          "mae": 22.18,
+          "rmse": 26.18
+        }
+      }
+    },
+    {
+      "model": "Last-Observed-Price Baseline",
+      "points": 384,
+      "mape": 24.62,
+      "weekMAPE": [
+        9.27,
+        16.26,
+        39.24,
+        33.69
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 372,
+          "mape": 24.81,
+          "mae": 13.88,
+          "rmse": 28.23
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "Piece": {
+          "points": 8,
+          "mape": 24.28,
+          "mae": 22.08,
+          "rmse": 26.14
+        }
+      }
+    },
+    {
+      "model": "52-Week Seasonal Naive Baseline",
+      "points": 196,
+      "mape": 32.14,
+      "weekMAPE": [
+        30.68,
+        30.93,
+        35.46,
+        31.5
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 192,
+          "mape": 32.4,
+          "mae": 24.02,
+          "rmse": 36.23
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 19.91,
+          "mae": 21.54,
+          "rmse": 22.12
+        }
+      }
+    }
+  ],
+  "annualMatched": [
+    {
+      "model": "Validation selection",
+      "points": 196,
+      "mape": 28.53,
+      "weekMAPE": [
+        8.13,
+        17.89,
+        46.55,
+        41.54
+      ],
+      "byUnit": {
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "KG": {
+          "points": 192,
+          "mape": 28.97,
+          "mae": 13.95,
+          "rmse": 26.23
+        }
+      }
+    },
+    {
+      "model": "Hybrid ARIMA-LSTM",
+      "points": 196,
+      "mape": 28.07,
+      "weekMAPE": [
+        7.07,
+        16.63,
+        47.66,
+        40.9
+      ],
+      "byUnit": {
+        "Dozen": {
+          "points": 4,
+          "mape": 6.75,
+          "mae": 6.88,
+          "rmse": 8.48
+        },
+        "KG": {
+          "points": 192,
+          "mape": 28.51,
+          "mae": 12.54,
+          "rmse": 20.96
+        }
+      }
+    },
+    {
+      "model": "Damped Holt ETS",
+      "points": 196,
+      "mape": 28.96,
+      "weekMAPE": [
+        6.93,
+        17.24,
+        49.08,
+        42.58
+      ],
+      "byUnit": {
+        "Dozen": {
+          "points": 4,
+          "mape": 7.34,
+          "mae": 7.56,
+          "rmse": 8.69
+        },
+        "KG": {
+          "points": 192,
+          "mape": 29.41,
+          "mae": 12.94,
+          "rmse": 22.25
+        }
+      }
+    },
+    {
+      "model": "Last-Observed-Price Baseline",
+      "points": 196,
+      "mape": 27.41,
+      "weekMAPE": [
+        6.73,
+        16.25,
+        46.94,
+        39.72
+      ],
+      "byUnit": {
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "KG": {
+          "points": 192,
+          "mape": 27.83,
+          "mae": 12.04,
+          "rmse": 20.63
+        }
+      }
+    },
+    {
+      "model": "52-Week Seasonal Naive Baseline",
+      "points": 196,
+      "mape": 32.14,
+      "weekMAPE": [
+        30.68,
+        30.93,
+        35.46,
+        31.5
+      ],
+      "byUnit": {
+        "Dozen": {
+          "points": 4,
+          "mape": 19.91,
+          "mae": 21.54,
+          "rmse": 22.12
+        },
+        "KG": {
+          "points": 192,
+          "mape": 32.4,
+          "mae": 24.02,
+          "rmse": 36.23
+        }
+      }
+    }
+  ],
+  "allSegments": [
+    {
+      "model": "Validation selection",
+      "points": 980,
+      "mape": 19.79,
+      "weekMAPE": [
+        9.2,
+        15.98,
+        26.07,
+        27.94
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 960,
+          "mape": 19.97,
+          "mae": 12.84,
+          "rmse": 24.37
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "Piece": {
+          "points": 16,
+          "mape": 12.46,
+          "mae": 11.18,
+          "rmse": 18.49
+        }
+      }
+    },
+    {
+      "model": "Hybrid ARIMA-LSTM",
+      "points": 980,
+      "mape": 20.9,
+      "weekMAPE": [
+        9.37,
+        16.55,
+        28,
+        29.69
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 960,
+          "mape": 21.09,
+          "mae": 13.08,
+          "rmse": 23.51
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 6.75,
+          "mae": 6.88,
+          "rmse": 8.48
+        },
+        "Piece": {
+          "points": 16,
+          "mape": 13.06,
+          "mae": 11.46,
+          "rmse": 18.74
+        }
+      }
+    },
+    {
+      "model": "Damped Holt ETS",
+      "points": 980,
+      "mape": 19.74,
+      "weekMAPE": [
+        9.12,
+        15.62,
+        26.8,
+        27.42
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 960,
+          "mape": 19.91,
+          "mae": 12.49,
+          "rmse": 22.81
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.34,
+          "mae": 7.56,
+          "rmse": 8.69
+        },
+        "Piece": {
+          "points": 16,
+          "mape": 12.55,
+          "mae": 11.32,
+          "rmse": 18.51
+        }
+      }
+    },
+    {
+      "model": "Last-Observed-Price Baseline",
+      "points": 980,
+      "mape": 18.39,
+      "weekMAPE": [
+        8.41,
+        14.73,
+        25.11,
+        25.31
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 960,
+          "mape": 18.54,
+          "mae": 11.85,
+          "rmse": 22.63
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 7.39,
+          "mae": 7.38,
+          "rmse": 10.53
+        },
+        "Piece": {
+          "points": 16,
+          "mape": 12.46,
+          "mae": 11.18,
+          "rmse": 18.49
+        }
+      }
+    },
+    {
+      "model": "52-Week Seasonal Naive Baseline",
+      "points": 276,
+      "mape": 30.98,
+      "weekMAPE": [
+        31.27,
+        30.68,
+        32.07,
+        29.89
+      ],
+      "byUnit": {
+        "KG": {
+          "points": 268,
+          "mape": 31.49,
+          "mae": 25.53,
+          "rmse": 37.43
+        },
+        "Dozen": {
+          "points": 4,
+          "mape": 19.91,
+          "mae": 21.54,
+          "rmse": 22.12
+        },
+        "Piece": {
+          "points": 4,
+          "mape": 8.23,
+          "mae": 9.46,
+          "rmse": 13.17
+        }
+      }
+    }
+  ],
+  "selectedCounts": {
+    "Last-Observed-Price Baseline": 49,
+    "52-Week Seasonal Naive Baseline": 5,
+    "Damped Holt ETS": 19,
+    "Hybrid ARIMA-LSTM": 23
+  },
+  "underTen": 42,
+  "focus": [
+    {
+      "id": "archive/potato-red",
+      "product": "Potato Red",
+      "unit": "KG",
+      "through": "2021-04-18",
+      "test": [
+        "2021-04-25",
+        "2021-05-02",
+        "2021-05-09",
+        "2021-05-16"
+      ],
+      "selected": "Hybrid ARIMA-LSTM",
+      "score": {
+        "points": 4,
+        "mape": 12.98,
+        "mae": 5.21,
+        "rmse": 6.41
+      },
+      "baseline": {
+        "points": 4,
+        "mape": 13.2,
+        "mae": 5.29,
+        "rmse": 6.5
+      }
+    },
+    {
+      "id": "archive/tomato-big",
+      "product": "Tomato Big(Nepali)",
+      "unit": "KG",
+      "through": "2017-07-09",
+      "test": [
+        "2017-07-16",
+        "2017-07-23",
+        "2017-07-30",
+        "2017-08-06"
+      ],
+      "selected": "Damped Holt ETS",
+      "score": {
+        "points": 4,
+        "mape": 10.39,
+        "mae": 4.64,
+        "rmse": 4.81
+      },
+      "baseline": {
+        "points": 4,
+        "mape": 11.52,
+        "mae": 5.09,
+        "rmse": 5.23
+      }
+    },
+    {
+      "id": "archive/rice",
+      "product": "Rice",
+      "unit": "KG",
+      "through": "2020-08-16",
+      "test": [
+        "2020-08-23",
+        "2020-08-30",
+        "2020-09-06",
+        "2020-09-13"
+      ],
+      "selected": "Damped Holt ETS",
+      "score": {
+        "points": 4,
+        "mape": 2.71,
+        "mae": 1.12,
+        "rmse": 1.21
+      },
+      "baseline": {
+        "points": 4,
+        "mape": 1.47,
+        "mae": 0.61,
+        "rmse": 0.71
+      }
+    },
+    {
+      "id": "archive/maize",
+      "product": "Maize",
+      "unit": "KG",
+      "through": "2020-08-16",
+      "test": [
+        "2020-08-23",
+        "2020-08-30",
+        "2020-09-06",
+        "2020-09-13"
+      ],
+      "selected": "Damped Holt ETS",
+      "score": {
+        "points": 4,
+        "mape": 1.1,
+        "mae": 0.2,
+        "rmse": 0.23
+      },
+      "baseline": {
+        "points": 4,
+        "mape": 1.1,
+        "mae": 0.2,
+        "rmse": 0.23
+      }
+    },
+    {
+      "id": "archive/wheat",
+      "product": "Wheat",
+      "unit": "KG",
+      "through": "2020-08-16",
+      "test": [
+        "2020-08-23",
+        "2020-08-30",
+        "2020-09-06",
+        "2020-09-13"
+      ],
+      "selected": "Hybrid ARIMA-LSTM",
+      "score": {
+        "points": 4,
+        "mape": 9.05,
+        "mae": 3.78,
+        "rmse": 4
+      },
+      "baseline": {
+        "points": 4,
+        "mape": 9.05,
+        "mae": 3.78,
+        "rmse": 4
+      }
+    }
+  ]
+}

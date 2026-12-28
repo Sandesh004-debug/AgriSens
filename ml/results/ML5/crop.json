@@ -1,0 +1,199 @@
+{
+  "version": "v5.0-Nepal-Regularized-GaussianNB-ML5",
+  "sha256": "b11bd8cfe3b4993f204cc38d7ed3e906fe0058d8db1ee1c30ebd86c1f8511111",
+  "splitHash": "ff3e16b995342c2760f61a9b45df1302f8df33c654d8e2a25e4e0eff783c1165",
+  "holdout": {
+    "n": 2026,
+    "ml4": {
+      "correct": 794,
+      "top1": 39.19,
+      "top3": 65.79,
+      "top5": 77.15,
+      "macroF1": 38.19
+    },
+    "ml5": {
+      "correct": 798,
+      "top1": 39.39,
+      "top3": 65.99,
+      "top5": 77.84,
+      "macroF1": 38.21
+    },
+    "wins": 89,
+    "losses": 85
+  },
+  "fiveFold": {
+    "n": 10200,
+    "ml4": {
+      "correct": 4108,
+      "top1": 40.27,
+      "top3": 66.32,
+      "top5": 78,
+      "macroF1": 39
+    },
+    "ml5": {
+      "correct": 4162,
+      "top1": 40.8,
+      "top3": 67.7,
+      "top5": 78.88,
+      "macroF1": 39.47
+    },
+    "wins": 478,
+    "losses": 424
+  },
+  "regions": {
+    "Hills": {
+      "n": 1171,
+      "ml4": {
+        "correct": 385,
+        "top1": 32.88,
+        "top3": 58.5,
+        "top5": 71.22,
+        "macroF1": 37.42
+      },
+      "ml5": {
+        "correct": 393,
+        "top1": 33.56,
+        "top3": 59.09,
+        "top5": 71.56,
+        "macroF1": 37.57
+      },
+      "wins": 57,
+      "losses": 49
+    },
+    "Mountains": {
+      "n": 79,
+      "ml4": {
+        "correct": 55,
+        "top1": 69.62,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 77.72
+      },
+      "ml5": {
+        "correct": 56,
+        "top1": 70.89,
+        "top3": 100,
+        "top5": 100,
+        "macroF1": 78.29
+      },
+      "wins": 6,
+      "losses": 5
+    },
+    "Terai": {
+      "n": 776,
+      "ml4": {
+        "correct": 354,
+        "top1": 45.62,
+        "top3": 73.32,
+        "top5": 83.76,
+        "macroF1": 47.01
+      },
+      "ml5": {
+        "correct": 349,
+        "top1": 44.97,
+        "top3": 72.94,
+        "top5": 85.05,
+        "macroF1": 45.86
+      },
+      "wins": 26,
+      "losses": 31
+    }
+  },
+  "folds": [
+    {
+      "n": 2040,
+      "ml4": {
+        "correct": 838,
+        "top1": 41.08,
+        "top3": 67.55,
+        "top5": 78.04,
+        "macroF1": 39.93
+      },
+      "ml5": {
+        "correct": 853,
+        "top1": 41.81,
+        "top3": 67.45,
+        "top5": 79.41,
+        "macroF1": 40.37
+      },
+      "wins": 100,
+      "losses": 85
+    },
+    {
+      "n": 2040,
+      "ml4": {
+        "correct": 812,
+        "top1": 39.8,
+        "top3": 66.18,
+        "top5": 78.43,
+        "macroF1": 38.71
+      },
+      "ml5": {
+        "correct": 831,
+        "top1": 40.74,
+        "top3": 68.43,
+        "top5": 78.82,
+        "macroF1": 39.33
+      },
+      "wins": 112,
+      "losses": 93
+    },
+    {
+      "n": 2040,
+      "ml4": {
+        "correct": 808,
+        "top1": 39.61,
+        "top3": 66.42,
+        "top5": 78.19,
+        "macroF1": 37.86
+      },
+      "ml5": {
+        "correct": 821,
+        "top1": 40.25,
+        "top3": 67.89,
+        "top5": 79.22,
+        "macroF1": 38.61
+      },
+      "wins": 102,
+      "losses": 89
+    },
+    {
+      "n": 2040,
+      "ml4": {
+        "correct": 830,
+        "top1": 40.69,
+        "top3": 65.59,
+        "top5": 78.04,
+        "macroF1": 39.3
+      },
+      "ml5": {
+        "correct": 829,
+        "top1": 40.64,
+        "top3": 66.86,
+        "top5": 78.87,
+        "macroF1": 39.21
+      },
+      "wins": 75,
+      "losses": 76
+    },
+    {
+      "n": 2040,
+      "ml4": {
+        "correct": 820,
+        "top1": 40.2,
+        "top3": 65.88,
+        "top5": 77.3,
+        "macroF1": 38.77
+      },
+      "ml5": {
+        "correct": 828,
+        "top1": 40.59,
+        "top3": 67.84,
+        "top5": 78.09,
+        "macroF1": 39.3
+      },
+      "wins": 89,
+      "losses": 81
+    }
+  ]
+}

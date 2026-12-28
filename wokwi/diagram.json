@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "author": "AgriSense",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 48,
+      "left": 250,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": 28,
+      "left": -205,
+      "attrs": {
+        "humidity": "64",
+        "temperature": "24"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "moisture",
+      "top": -175,
+      "left": -200,
+      "attrs": {
+        "label": "moisture",
+        "value": "625"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "nitrogen",
+      "top": -175,
+      "left": -52,
+      "attrs": {
+        "label": "nitrogen",
+        "value": "350"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "phosphorus",
+      "top": -175,
+      "left": 96,
+      "attrs": {
+        "label": "phosphorus",
+        "value": "240"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "potassium",
+      "top": -175,
+      "left": 244,
+      "attrs": {
+        "label": "potassium",
+        "value": "180"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:D27",
+      "green",
+      []
+    ],
+    [
+      "oled:SDA",
+      "esp:D21",
+      "blue",
+      []
+    ],
+    [
+      "oled:SCL",
+      "esp:D22",
+      "purple",
+      []
+    ],
+    [
+      "moisture:SIG",
+      "esp:D34",
+      "orange",
+      []
+    ],
+    [
+      "nitrogen:SIG",
+      "esp:D35",
+      "orange",
+      []
+    ],
+    [
+      "phosphorus:SIG",
+      "esp:D32",
+      "orange",
+      []
+    ],
+    [
+      "potassium:SIG",
+      "esp:D33",
+      "orange",
+      []
+    ],
+    [
+      "oled:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "moisture:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "moisture:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "nitrogen:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "nitrogen:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "phosphorus:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "phosphorus:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "potassium:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "potassium:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
